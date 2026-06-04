@@ -1,0 +1,44 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'rec-engine'
+
+rule_files:
+  - "alert_rules.yml"
+
+scrape_configs:
+  - job_name: 'user-service'
+    static_configs:
+      - targets: ['user-service:8001']
+    metrics_path: /metrics
+
+  - job_name: 'item-service'
+    static_configs:
+      - targets: ['item-service:8002']
+    metrics_path: /metrics
+
+  - job_name: 'interaction-service'
+    static_configs:
+      - targets: ['interaction-service:8003']
+    metrics_path: /metrics
+
+  - job_name: 'recommendation-service'
+    static_configs:
+      - targets: ['recommendation-service:8004']
+    metrics_path: /metrics
+
+  - job_name: 'search-service'
+    static_configs:
+      - targets: ['search-service:8005']
+    metrics_path: /metrics
+
+  - job_name: 'training-service'
+    static_configs:
+      - targets: ['training-service:8006']
+    metrics_path: /metrics
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []

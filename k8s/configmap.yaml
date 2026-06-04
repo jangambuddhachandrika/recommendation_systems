@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rec-engine-config
+  namespace: rec-engine
+data:
+  DEFAULT_TOP_K: "10"
+  MAX_TOP_K: "100"
+  CANDIDATE_POOL_SIZE: "1000"
+  DIVERSITY_LAMBDA: "0.3"
+  TRENDING_WINDOW_HOURS: "24"
+  RECENTLY_POPULAR_WINDOW_HOURS: "48"
+  CACHE_TTL_SECONDS: "300"
+  EMBEDDING_DIM: "128"
+  KAFKA_TOPIC_INTERACTIONS: "user-interactions"
+  KAFKA_TOPIC_EVENTS: "user-events"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: rec-secrets
+  namespace: rec-engine
+type: Opaque
+stringData:
+  database-url: "postgresql+asyncpg://recuser:recpass@postgres:5432/recdb"
+  redis-url: "redis://redis:6379"
+  jwt-secret: "CHANGE-THIS-IN-PRODUCTION-USE-K8S-SECRETS-MANAGER"
