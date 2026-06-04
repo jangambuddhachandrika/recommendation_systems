@@ -1,6 +1,6 @@
 # Personalized Recommendation Engine
 
-A production-grade, MAANG-scale recommendation system built with Python, FastAPI, and modern MLOps tooling. Implements all functional requirements from a real Software Requirements Specification (SRS).
+A production-grade,  recommendation system built with Python, FastAPI, and modern MLOps tooling.
 
 ---
 
